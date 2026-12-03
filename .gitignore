@@ -1,0 +1,15 @@
+# Python's build and run leftovers.
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.ruff_cache/
+
+# Editor settings stay out, except those that configure tooling for this
+# project: LTeX+'s dictionary of this project's words, which the ltex-plus
+# hook and every editor's LTeX+ read.
+.idea/
+.vscode/*
+!.vscode/ltex.dictionary.en-US.txt

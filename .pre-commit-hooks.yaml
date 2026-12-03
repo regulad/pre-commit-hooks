@@ -1,0 +1,19 @@
+# The hooks this repository provides (https://pre-commit.com/#new-hooks). A
+# project adds one by its id; README.md shows how.
+
+# LTeX+ on the prose of a project's documentation and content: Markdown,
+# READMEs included, MDX, LaTeX, reStructuredText, AsciiDoc, Org and Typst.
+# Chosen by extension, since identify has no tag for Org or Typst; `.markdown`
+# is left out, because ltex-cli-plus reads only `.md` as Markdown. A license
+# file is left alone wherever it is, vendored copies included: its text stays
+# exactly as published.
+- id: ltex-plus
+  name: LTeX+
+  description: Check prose with LTeX+ (LanguageTool), with the shared settings regulad/dotfiles installs and the project's own dictionary.
+  entry: ltex-plus-hook
+  language: python
+  files: '\.(md|mdx|tex|rst|adoc|asciidoc|org|typ)$'
+  exclude: '(^|/)(LICEN[CS]E|COPYING|UNLICENSE)([.-][^/]*)?$'
+  # One run at a time over all the files: each run starts its own Java VM,
+  # and the language server alone took about 1.4 GB (2026-12-03).
+  require_serial: true

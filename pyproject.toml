@@ -1,0 +1,30 @@
+# pre-commit installs this package into each Python hook's environment, which
+# puts the console scripts below on that environment's PATH for the hooks'
+# entries (.pre-commit-hooks.yaml).
+[project]
+name = "regulad-pre-commit-hooks"
+version = "0.1.0"
+description = "regulad's pre-commit hooks"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE.md"]
+authors = [{ name = "Parker Wahle" }]
+# The oldest Python that pre-commit 4 runs on.
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+ltex-plus-hook = "regulad_pre_commit_hooks.ltex_plus:main"
+
+[project.urls]
+Repository = "https://github.com/regulad/pre-commit-hooks"
+
+# uv's own backend, which finds the package at src/regulad_pre_commit_hooks.
+# Its bounds are those uv's documentation gives: its 0.x minors may break.
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
