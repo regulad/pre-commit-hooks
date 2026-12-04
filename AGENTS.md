@@ -21,6 +21,13 @@ This repository holds regulad's [pre-commit](https://pre-commit.com) hooks, whic
 - The file selection lives in `.pre-commit-hooks.yaml`, not in the module: a project narrows or widens it with `files`,
   `types_or` or `exclude` in its own config.
 
+## The `codebook` hook
+
+- It runs the `codebook-lsp` that `regulad/dotfiles` installs, which reads the global `codebook.toml` dotfiles writes.
+  The module checks that file is there first: without it, Codebook checks comments and strings too.
+- Its file selection is the programming languages Codebook supports, by extension, as the Claude Code plugin for
+  Codebook in dotfiles has them.
+
 ## Testing a hook
 
 - `pre-commit try-repo <this checkout> <id> --files <files>`, run from a project's root, runs a hook as that project

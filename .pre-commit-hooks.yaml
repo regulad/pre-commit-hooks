@@ -17,3 +17,14 @@
   # One run at a time over all the files: each run starts its own Java VM,
   # and the language server alone took about 1.4 GB (2026-12-03).
   require_serial: true
+
+# Codebook on the names code defines, with the global configuration
+# regulad/dotfiles writes: identifiers only, with LTeX+'s shared dictionary as
+# its words. The programming languages Codebook supports, by extension; markup
+# is ltex-plus's.
+- id: codebook
+  name: Codebook
+  description: Check the spelling of the names code defines with Codebook, with the global configuration regulad/dotfiles installs.
+  entry: codebook-hook
+  language: python
+  files: '\.(astro|bash|c|cc|cjs|cpp|cs|cts|cxx|dart|erl|ex|exs|go|h|hcl|hh|hpp|hs|java|js|jsx|lua|mjs|ml|mli|mts|nix|odin|php|py|pyi|r|R|rb|rs|sh|svelte|swift|tf|ts|tsx|vhd|vhdl|vue|zig)$'

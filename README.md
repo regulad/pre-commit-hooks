@@ -43,6 +43,21 @@ and keep the rest of `.vscode/` out of the repository unless the project needs i
 To exclude more than licenses, such as vendored code, give the hook its own `exclude`. It replaces the hook's, so keep
 the license pattern from [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml) in it.
 
+## `codebook`
+
+Checks the spelling of the names code defines with [Codebook](https://github.com/blopker/codebook): the functions,
+types, parameters, fields, variables, constants, and modules a program declares, split at `camelCase` and `snake_case`,
+where they're defined rather than where they're used. Comments and strings aren't checked; prose is `ltex-plus`'s. It
+runs on the programming languages Codebook supports, by extension, and any finding fails it.
+
+```yaml
+      - id: codebook
+```
+
+It runs the `codebook-lsp` on `PATH` with the global `codebook.toml` that
+[regulad/dotfiles](https://github.com/regulad/dotfiles) writes: identifiers only, with LTeX+'s shared dictionary as its
+words. Where they aren't installed, as in CI, skip the hook: `SKIP=codebook`.
+
 ## License
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public
