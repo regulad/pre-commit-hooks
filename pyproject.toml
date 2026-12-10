@@ -3,19 +3,28 @@
 # entries (.pre-commit-hooks.yaml).
 [project]
 name = "regulad-pre-commit-hooks"
-version = "0.2.0"
+version = "0.3.0"
 description = "regulad's pre-commit hooks"
 readme = "README.md"
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE.md"]
 authors = [{ name = "Parker Wahle" }]
-# The oldest Python that pre-commit 4 runs on.
-requires-python = ">=3.9"
-dependencies = []
+# The oldest Python that the dependencies below run on. pre-commit 4 runs on
+# 3.9 too.
+requires-python = ">=3.10"
+# Neither says it follows SemVer (README and changelog, checked 2026-12-10), so
+# each is pinned exactly, and Dependabot moves the pins.
+dependencies = [
+    # readme-description reads README.md as GitHub does.
+    "markdown-it-py==4.3.0",
+    # readme-description reads .github/settings.yml.
+    "pyyaml==6.0.4",
+]
 
 [project.scripts]
 ltex-plus-hook = "regulad_pre_commit_hooks.ltex_plus:main"
 codebook-hook = "regulad_pre_commit_hooks.codebook:main"
+readme-description-hook = "regulad_pre_commit_hooks.readme_description:main"
 
 [project.urls]
 Repository = "https://github.com/regulad/pre-commit-hooks"
@@ -28,4 +37,4 @@ build-backend = "uv_build"
 
 [tool.ruff]
 line-length = 120
-target-version = "py39"
+target-version = "py310"

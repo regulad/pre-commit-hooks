@@ -58,6 +58,19 @@ It runs the `codebook-lsp` on `PATH` with the global `codebook.toml` that
 [regulad/dotfiles](https://github.com/regulad/dotfiles) writes: identifiers only, with LTeX+'s shared dictionary as its
 words. Where they aren't installed, as in CI, skip the hook: `SKIP=codebook`.
 
+## `readme-description`
+
+Checks that the first paragraph of `README.md` is the repository's description, `repository.description` in
+`.github/settings.yml`, which the [Settings app](https://github.com/repository-settings/app) gives GitHub. Headings,
+HTML blocks and comments before the paragraph are skipped. The paragraph is compared as the text a reader sees: its
+Markdown gone, but for the text of its links and the alt text of its images, and its line breaks spaces, so that it can
+be wrapped as the rest of the README is, and the description folded (`>-`). It runs whenever either file changes, and
+prints a difference word by word. It only checks: which of the two is right is yours to say.
+
+```yaml
+      - id: readme-description
+```
+
 ## License
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public

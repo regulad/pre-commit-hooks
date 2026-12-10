@@ -8,7 +8,8 @@ This repository holds regulad's [pre-commit](https://pre-commit.com) hooks, whic
 - `.pre-commit-hooks.yaml` defines the hooks; pre-commit requires it at the repository's root.
 - A hook that needs code is Python, a module of its own in `src/regulad_pre_commit_hooks/`, run by a console script in
   `pyproject.toml`'s `[project.scripts]`, which the hook's `entry` names. In each Python hook's environment, pre-commit
-  installs the package. It has no dependencies, and keeps none it can do without.
+  installs the package. It keeps no dependency it can do without: `markdown-it-py` and `PyYAML`, for
+  `readme-description`, parse what the standard library can't.
 - `pyproject.toml` builds with `uv_build`, which finds the package at `src/` by its normalized name.
 
 ## The `ltex-plus` hook
@@ -27,6 +28,17 @@ This repository holds regulad's [pre-commit](https://pre-commit.com) hooks, whic
   The module checks that file is there first: without it, Codebook checks comments and strings too.
 - Its file selection is the programming languages Codebook supports, by extension, as the Claude Code plugin for
   Codebook in dotfiles has them.
+
+## The `readme-description` hook
+
+- It checks that `README.md`'s first top-level paragraph is `repository.description` in `.github/settings.yml`, from
+  which the Settings app sets the repository's description on GitHub. It reads that file, not GitHub's API, so it runs
+  offline and in CI, and checks what a commit will set.
+- No hook was found that does this (2026-12-10): `git-a-grip`'s hooks keep other parts of a README in sync.
+- The README is parsed by `markdown-it-py`, as CommonMark with its `table` and `strikethrough` rules, from GFM. Its
+  `gfm-like` preset also turns on `linkify`, which needs `linkify-it-py` (`Linkify enabled but not installed`, 4.3.0).
+  The paragraph is compared as plain text, since GitHub shows a description as it's written, without Markdown.
+- It only checks, and fixes neither file: either could be the one that's wrong.
 
 ## Testing a hook
 

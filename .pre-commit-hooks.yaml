@@ -28,3 +28,14 @@
   entry: codebook-hook
   language: python
   files: '\.(astro|bash|c|cc|cjs|cpp|cs|cts|cxx|dart|erl|ex|exs|go|h|hcl|hh|hpp|hs|java|js|jsx|lua|mjs|ml|mli|mts|nix|odin|php|py|pyi|r|R|rb|rs|sh|svelte|swift|tf|ts|tsx|vhd|vhdl|vue|zig)$'
+
+# README.md's lead paragraph against the repository's description, as
+# .github/settings.yml gives it to the Settings app. It reads both files from
+# the repository's root, whichever of them changed.
+- id: readme-description
+  name: README matches the repository's description
+  description: Check that README.md's first paragraph is the repository's description in .github/settings.yml.
+  entry: readme-description-hook
+  language: python
+  files: '^(README\.md|\.github/settings\.yml)$'
+  pass_filenames: false
