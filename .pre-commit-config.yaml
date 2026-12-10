@@ -27,12 +27,14 @@ repos:
     hooks:
       - id: conventional-commits
   # This repository's own hooks, as a release: ltex-plus on its
-  # documentation, codebook on its Python.
+  # documentation, codebook on its Python, and readme-description on its
+  # README and its description.
   - repo: https://github.com/regulad/pre-commit-hooks
-    rev: e44c055a3c1ca3852ffa591012737d83f632d978  # frozen: v0.2.0
+    rev: 1f128507611b747210c805532391d2a2c8d68f1b  # frozen: v0.3.0
     hooks:
       - id: ltex-plus
       - id: codebook
+      - id: readme-description
   # The hooks' Python, linted and formatted with the settings in
   # pyproject.toml.
   - repo: https://github.com/astral-sh/ruff-pre-commit

@@ -6,8 +6,9 @@ _extends: .github
 
 repository:
   name: pre-commit-hooks
+  # README.md's first paragraph, as its readme-description hook checks.
   description: >-
-    regulad's pre-commit hooks, such as LTeX+ on a project's documentation and content
+    The pre-commit hooks that regulad's projects use.
   homepage: ""
   # Public: pre-commit clones a hook repository on every machine that runs
   # it, without a token.
