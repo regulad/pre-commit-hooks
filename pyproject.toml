@@ -3,7 +3,7 @@
 # entries (.pre-commit-hooks.yaml).
 [project]
 name = "regulad-pre-commit-hooks"
-version = "0.4.0"
+version = "0.4.1"
 description = "regulad's pre-commit hooks"
 readme = "README.md"
 license = "AGPL-3.0-or-later"
@@ -15,7 +15,8 @@ requires-python = ">=3.10"
 # Neither says it follows SemVer (README and changelog, checked 2026-12-10), so
 # each is pinned exactly, and Dependabot moves the pins.
 dependencies = [
-    # readme-description reads README.md as GitHub does.
+    # readme-description reads README.md as GitHub does, and
+    # ai-usage-disclosure finds its tag in it.
     "markdown-it-py==4.3.0",
     # readme-description reads .github/settings.yml.
     "pyyaml==6.0.4",

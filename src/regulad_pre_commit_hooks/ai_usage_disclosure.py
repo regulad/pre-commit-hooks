@@ -11,7 +11,8 @@ pre-commit passes the hook its message file.
 README.md discloses it with TAG, an HTML comment right above the sentence that
 says which agents helped. The hook only looks for the tag; the sentence is the
 author's to write. It reads README.md from the index, which is what the commit
-will hold.
+will hold, and parses it as CommonMark, so that only an HTML comment counts:
+the tag in a code block or a code span, as in an example, doesn't.
 
 It exits with 1 when the repository qualifies and the tag is missing, and when
 the history is shallow, since then it can't count.
@@ -25,13 +26,16 @@ import sys
 from collections import Counter
 from email.utils import parseaddr
 
+from markdown_it import MarkdownIt
+
 # Relative to the repository's root, where pre-commit runs a hook.
 README = "README.md"
 TAG = "<!--AI_USAGE_DISCLOSED-->"
 TAG_PATTERN = re.compile(r"<!--\s*AI_USAGE_DISCLOSED\s*-->")
 # The domains of the addresses agents' harnesses put in their Co-authored-by
-# trailers: Claude Code's noreply@anthropic.com, Codex's noreply@openai.com, and
-# Qwen Code's qwen-coder@alibabacloud.com and noreply@alibaba-inc.com.
+# trailers: Claude Code's noreply@anthropic.com, Codex's noreply@openai.com
+# (codex@openai.com in older commits), and Qwen Code's
+# qwen-coder@alibabacloud.com and noreply@alibaba-inc.com.
 AGENT_DOMAINS = ("anthropic.com", "openai.com", "alibabacloud.com", "alibaba-inc.com")
 # Separates a commit's parents from its trailers in the log's format.
 FIELD = "\x1f"
@@ -43,6 +47,17 @@ def git(*args: str) -> str | None:
     if result.returncode != 0:
         return None
     return result.stdout.decode("utf-8", errors="replace")
+
+
+def tagged(markdown: str) -> bool:
+    """Whether a document holds the tag as an HTML comment, block or inline."""
+    for token in MarkdownIt("commonmark").parse(markdown):
+        if token.type == "html_block" and TAG_PATTERN.search(token.content):
+            return True
+        for child in token.children or []:
+            if child.type == "html_inline" and TAG_PATTERN.search(child.content):
+                return True
+    return False
 
 
 def agent_trailer(line: str) -> str | None:
@@ -83,7 +98,7 @@ def history() -> list[tuple[bool, set[str]]]:
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     readme = git("show", f":{README}")
-    if readme is not None and TAG_PATTERN.search(readme):
+    if readme is not None and tagged(readme):
         return 0
     if git("rev-parse", "--is-shallow-repository") == "true\n":
         print(

@@ -49,6 +49,9 @@ This repository holds regulad's [pre-commit](https://pre-commit.com) hooks, whic
   A hook's own `stages` outlasts a project's `default_stages` (`_hook` in pre-commit 4.7.0's `repository.py`).
 - It reads the history with one `git log`, `%P` and `%(trailers:key=Co-authored-by,key=Assisted-by,unfold)` per
   commit, and `README.md` from the index with `git show :README.md`.
+- It parses the README with `markdown-it-py`, as CommonMark, and counts the tag only in an HTML block or inline HTML. A
+  plain search found it in this README's own example, in a fenced code block, and passed a repository that discloses
+  nothing (0.4.0).
 - It fails on a shallow clone, whose history it can't count, rather than pass by mistake.
 
 ## Testing a hook

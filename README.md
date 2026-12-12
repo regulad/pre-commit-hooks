@@ -81,7 +81,8 @@ being made, which is why it runs at the `commit-msg` stage.
 
 The disclosure is a sentence that names the harnesses and models that helped, with `<!--AI_USAGE_DISCLOSED-->` right
 above it, in a section that suits the README, as here. The hook looks only for the tag, in `README.md` as it's staged,
-so the tag never goes in without the sentence:
+so the tag never goes in without the sentence. Only an HTML comment counts: the tag in a code block or a code span, as
+in this example, doesn't.
 
 ```markdown
 ## LLM usage
