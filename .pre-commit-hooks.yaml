@@ -39,3 +39,15 @@
   language: python
   files: '^(README\.md|\.github/settings\.yml)$'
   pass_filenames: false
+
+# README.md's disclosure of LLM use, wherever the history says agents helped:
+# its first commit, or more than half of its commits, carry an agent trailer.
+# At the commit-msg stage, so that the commit being made counts too: its
+# message file is the one file pre-commit passes.
+- id: ai-usage-disclosure
+  name: README discloses AI usage
+  description: Check that README.md carries <!--AI_USAGE_DISCLOSED--> when agents' trailers mark the first commit or most commits.
+  entry: ai-usage-disclosure-hook
+  language: python
+  stages: [commit-msg]
+  always_run: true

@@ -3,7 +3,7 @@
 # entries (.pre-commit-hooks.yaml).
 [project]
 name = "regulad-pre-commit-hooks"
-version = "0.3.0"
+version = "0.4.0"
 description = "regulad's pre-commit hooks"
 readme = "README.md"
 license = "AGPL-3.0-or-later"
@@ -25,6 +25,7 @@ dependencies = [
 ltex-plus-hook = "regulad_pre_commit_hooks.ltex_plus:main"
 codebook-hook = "regulad_pre_commit_hooks.codebook:main"
 readme-description-hook = "regulad_pre_commit_hooks.readme_description:main"
+ai-usage-disclosure-hook = "regulad_pre_commit_hooks.ai_usage_disclosure:main"
 
 [project.urls]
 Repository = "https://github.com/regulad/pre-commit-hooks"

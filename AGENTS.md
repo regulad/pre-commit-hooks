@@ -40,11 +40,25 @@ This repository holds regulad's [pre-commit](https://pre-commit.com) hooks, whic
   The paragraph is compared as plain text, since GitHub shows a description as it's written, without Markdown.
 - It only checks, and fixes neither file: either could be the one that's wrong.
 
+## The `ai-usage-disclosure` hook
+
+- It carries out the README disclosure of LLM use that the `regulad-llm-usage` skill in `regulad/skills` sets out. The
+  rule, and the sentence it asks for, are the skill's; the hook checks only for the tag.
+- It runs at the `commit-msg` stage, set in `.pre-commit-hooks.yaml`, so that the commit being made counts: pre-commit
+  passes the message file as its only argument, and `git interpret-trailers --parse` reads its trailers as git will.
+  A hook's own `stages` outlasts a project's `default_stages` (`_hook` in pre-commit 4.7.0's `repository.py`).
+- It reads the history with one `git log`, `%P` and `%(trailers:key=Co-authored-by,key=Assisted-by,unfold)` per
+  commit, and `README.md` from the index with `git show :README.md`.
+- It fails on a shallow clone, whose history it can't count, rather than pass by mistake.
+
 ## Testing a hook
 
 - `pre-commit try-repo <this checkout> <id> --files <files>`, run from a project's root, runs a hook as that project
   would, uncommitted changes included. Try it on a project with real content too, such as `regulad/landing`'s `content/`
   or `regulad/doppelganger`'s pages.
+- `try-repo` adds only tracked changes, so stage a new module first. It fails when the project and this checkout are on
+  different Windows drives (`path is on mount 'D:', start on mount 'E:'`, 4.7.0).
+- A `commit-msg` hook takes `--hook-stage commit-msg --commit-msg-filename <file>`, with the file inside the project.
 
 ## Versioning
 

@@ -71,6 +71,35 @@ prints a difference word by word. It only checks: which of the two is right is y
       - id: readme-description
 ```
 
+## `ai-usage-disclosure`
+
+Checks that `README.md` discloses LLM use wherever the history shows agents helped build the repository: when its first
+commit carries an agent trailer, or more than half of its commits do. An agent trailer is a `Co-authored-by` whose
+address is at `anthropic.com`, `openai.com`, `alibabacloud.com`, or `alibaba-inc.com`, or a subdomain of one, as Claude
+Code, Codex, and Qwen Code write them, or any `Assisted-by`. Every commit reachable from `HEAD` counts, merges included, and so does the commit
+being made, which is why it runs at the `commit-msg` stage.
+
+The disclosure is a sentence that names the harnesses and models that helped, with `<!--AI_USAGE_DISCLOSED-->` right
+above it, in a section that suits the README, as here. The hook looks only for the tag, in `README.md` as it's staged,
+so the tag never goes in without the sentence:
+
+```markdown
+## LLM usage
+
+<!--AI_USAGE_DISCLOSED-->
+Anthropic's Claude Code using the model Claude Opus 5.5 was used to accelerate the iteration of this project.
+```
+
+When the tag is missing, it prints the counts and the agent trailers it found. It can't count a shallow clone's history,
+and fails there.
+
+```yaml
+      - id: ai-usage-disclosure
+```
+
+The `commit-msg` stage has to be installed: `default_install_hook_types: [pre-commit, commit-msg]` in the project's
+config, or `pre-commit install --hook-type commit-msg`.
+
 ## License
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public
