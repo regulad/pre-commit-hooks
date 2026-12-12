@@ -101,6 +101,11 @@ and fails there.
 The `commit-msg` stage has to be installed: `default_install_hook_types: [pre-commit, commit-msg]` in the project's
 config, or `pre-commit install --hook-type commit-msg`.
 
+## LLM usage
+
+<!--AI_USAGE_DISCLOSED-->
+Anthropic's Claude Code using the model Claude Opus 5.5 was used to accelerate the iteration of this project.
+
 ## License
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public

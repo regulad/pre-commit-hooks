@@ -29,12 +29,15 @@ repos:
   # This repository's own hooks, as a release: ltex-plus on its
   # documentation, codebook on its Python, and readme-description on its
   # README and its description.
+  # ai-usage-disclosure checks README.md's disclosure of LLM use, at the
+  # commit-msg stage.
   - repo: https://github.com/regulad/pre-commit-hooks
-    rev: 1f128507611b747210c805532391d2a2c8d68f1b  # frozen: v0.3.0
+    rev: 83c4096bab50ff8a30ba19959f888e1ace0119b3  # frozen: v0.4.1
     hooks:
       - id: ltex-plus
       - id: codebook
       - id: readme-description
+      - id: ai-usage-disclosure
   # The hooks' Python, linted and formatted with the settings in
   # pyproject.toml.
   - repo: https://github.com/astral-sh/ruff-pre-commit
